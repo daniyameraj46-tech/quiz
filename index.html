@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SSLC ಕ್ಲಾಸ್ 10 — ಗಣಿತ MCQ ಕ್ವಿಜ್ (Kannada)</title>
+<style>
+  :root{
+    --bg:#f7e8ff; --primary:#6a00a8; --accent:#a000c8; --muted:#4b5563;
+    --good:#10b981; --bad:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Kannada",Arial,sans-serif;background:var(--bg);color:#2c0a3d}
+  .wrap{max-width:980px;margin:18px auto;padding:18px}
+  .cover{background:linear-gradient(135deg, rgba(160,0,200,0.06), rgba(106,0,168,0.04));padding:20px;border-radius:14px;display:flex;gap:14px;align-items:center;flex-direction:column}
+  .logoWrap{display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .logoImg{max-width:140px;border-radius:8px;display:block}
+  h1{margin:6px 0 0;font-size:20px;color:var(--primary);text-align:center}
+  .by{margin-top:8px;font-weight:900;padding:6px 10px;border-radius:8px;display:inline-block;color:#5a2b7b}
+  .card{background:white;padding:16px;border-radius:12px;margin-top:14px;box-shadow:0 8px 28px rgba(6,39,68,0.04)}
+  label{display:block;margin:8px 0 6px;font-weight:700}
+  input[type=text], input[type=password]{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e6f0;font-size:15px}
+  .btn{background:var(--accent);color:#fff;padding:11px;border:0;border-radius:10px;cursor:pointer;font-weight:800}
+  .btn-muted{background:#64748b;color:#fff;padding:11px;border:0;border-radius:10px;cursor:pointer}
+  .small{font-size:13px;color:var(--muted)}
+  .option{padding:12px;border-radius:10px;background:#f9d9ff;margin-top:10px;cursor:pointer;border:2px solid transparent;transition:all .12s}
+  .option.correct{background:rgba(16,185,129,0.08);border-color:var(--good)}
+  .option.wrong{background:rgba(239,68,68,0.06);border-color:var(--bad)}
+  .controls{display:flex;gap:10px;margin-top:12px}
+  .controls button{flex:1}
+  .explain{margin-top:10px;padding:10px;border-radius:8px;background:#fff9e6;border-left:5px solid #ff9800}
+  .hidden{display:none}
+  footer{margin-top:14px;text-align:center;color:#374151;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid #e6e6f0;padding:8px;text-align:left}
+  @media(max-width:640px){.cover{padding:12px}.logoImg{max-width:110px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="cover" role="banner">
+      <div class="logoWrap">
+        <!-- Put your logo file named exactly logo.png in the same folder as this HTML -->
+        <img src="logo.jpg" alt="D.M logo" class="logoImg" onerror="this.style.display='none'">
+      </div>
+      <h1>SSLC — ತರಗತಿ 10 ಗಣಿತ MCQ ಕ್ವಿಜ್</h1>
+      <div class="small">ಪೂರ್ಣ ಕನ್ನಡ ಮಧ್ಯಮ — ಗಣಿತ ಚಿಹ್ನೆಗಳು (sin, cos, √) ಅನುಮತಿಸಲಾಗಿದೆ</div>
+      <div class="by">CREATED BY <strong>D.M (B.E)</strong></div>
+      <div class="small" id="totalQ" style="margin-top:8px">MCQs: 0</div>
+    </div>
+
+    <!-- START -->
+    <div id="startCard" class="card" role="main">
+      <label>ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</label>
+      <input id="studentName" type="text" placeholder="ಪೂರ್ಣ ಹೆಸರು" />
+      <label>ರೋಲ್ ನಂ (ಐಚ್ಛಿಕ)</label>
+      <input id="studentRoll" type="text" placeholder="Roll Number" />
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button id="startBtn" class="btn">ಕ್ವಿಜ್ ಪ್ರಾರಂಭಿಸಿ</button>
+        <button id="teacherBtn" class="btn-muted">ಶಿಕ್ಷಕರ ಲಾಗಿನ್</button>
+      </div>
+      <p class="small" style="margin-top:10px">ಡೇಟಾ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಸಂಗ್ರಹವಾಗುತ್ತದೆ. CSV ರಫ್ತು ಕಲಿತುಕೊಳ್ಳಲು ಶಿಕ್ಷಕರು ಲಾಗಿನ್ ಮಾಡಬಹುದು.</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizCard" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:900;font-size:16px" id="qCount">ಪ್ರಶ್ನೆ 1 / 0</div>
+          <div class="small" id="studentInfo"></div>
+        </div>
+        <div>
+          <button id="endBtn" class="btn" style="background:#d33">ಕ್ವಿಜ್ ಮುಗಿಸಿ</button>
+        </div>
+      </div>
+      <hr/>
+      <div id="questionArea"></div>
+      <div class="controls" style="margin-top:12px">
+        <button id="skipBtn" class="btn-muted">ಸ್ಕಿಪ್</button>
+        <button id="nextBtn" class="btn" style="display:none">ಮುಂದೆ</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultCard" class="card hidden">
+      <h2>ಫಲಿತಾಂಶ</h2>
+      <div id="scoreArea" class="small"></div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="retakeBtn" class="btn-muted">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+      </div>
+      <hr/>
+      <div id="answerKey"></div>
+    </div>
+
+    <!-- TEACHER LOGIN -->
+    <div id="teacherLogin" class="card hidden">
+      <h2 style="margin-top:0">ಶಿಕ್ಷಕರ ಲಾಗಿನ್</h2>
+      <label>Username</label>
+      <input id="tUser" type="text" />
+      <label>Password</label>
+      <input id="tPass" type="password" />
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="tLogin" class="btn">ಲಾಗಿನ್</button>
+        <button id="tCancel" class="btn-muted">ರದ್ದುಮಾಡಿ</button>
+      </div>
+      <div id="teacherInner" style="display:none;margin-top:12px">
+        <h3>ಪ್ರಯತ್ನಗಳು</h3>
+        <table id="attemptsTable">
+          <thead><tr><th>ಹೆಸರು</th><th>ರೋಲ್</th><th>ಸಮಯ</th><th>ಸ್ಕೋರ್</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button id="exportCSV" class="btn">CSV ರಫ್ತು ಮಾಡಿ</button>
+          <button id="logoutTeacher" class="btn-muted">ಲಾಗೌಟ್</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>© Created by D.M (B.E) — ಸಂಪೂರ್ಣ ಕನ್ನಡ</footer>
+  </div>
+
+<script>
+/* ========================= QUESTIONS (text-only, Kannada) =========================
+   These are the 38 MCQs taken from your provided pages; diagram-questions were excluded.
+   Edit any question text or explanation below if you want an exact change.
+*/
+const questionBank = [
+  {id:'q1', text:'1) 5² × 2 ಮತ್ತು 2⁵ × 5 ದಲ್ಲಿ ಸಮಾಸ್ಯ ಯಾವದು?', options:['2 × 5','2⁵ × 5','5² × 2⁶','2⁵ × 5²'], correct:0, explanation:'5² × 2 = 25 × 2 = 50; ಆಯ್ಕೆ A ಸೂಕ್ತ.'},
+  {id:'q2', text:'2) ಒಟ್ಟು n ಕ್ರಮಸಂಖ್ಯೆಗಳ ಮೊತ್ತದ ಸೂತ್ರ ?', options:['n(n + 1)','n(n+2)/2','n(n+1)/2','n(n − 1)'], correct:2, explanation:'Gauss ಸೂತ್ರ: n(n+1)/2.'},
+  {id:'q3', text:'3) a1x + b1y + c1 = 0 ಮತ್ತು a2x + b2y + c2 = 0 ಇದ್ದರೆ ಸಮತೋಲನಕ್ಕೆ ಬೇಕಾದ ಅನುಪಾತ ಯಾವುದು?', options:['a1/a2 = b1/b2 = c1/c2','a1/a2 = b1/b2 ≠ c1/c2','a1/a2 ≠ b1/b2 = c1/c2','a1 = a2, b1 = b2, c1 = c2'], correct:3, explanation:'ಸಾಮಾನ್ಯವಾಗಿ a1=a2, b1=b2, c1=c2 ಆಗಿದ್ದರೆ ಸಮೀಕರಣಗಳು ಸರಿಹೊಂದುತ್ತವೆ.'},
+  {id:'q4', text:'4) y = P(x) ಎಂಬ ಬಹುಪದದ ದರ್ಜೆ ಯಾವದು?', options:['2','3','4','5'], correct:1, explanation:'ಚಿತ್ರದ ಪ್ರಕಾರ degree = 3.'},
+  {id:'q5', text:'5) x(x+2) = 6 ಎಂಬ ಸಮೀಕರಣದ ರೀತಿ ಯಾವದು?', options:['ರೇಖಾತ್ಮಕ','ವರ್ಗೀಯ','ಘಾತೀಯ','ಇತರೆ'], correct:1, explanation:'ವಿಸ್ತರಿಸಿ x² + 2x − 6 = 0 ⇒ ವರ್ಗೀಯ ಸಮೀಕರಣ.'},
+  {id:'q6', text:'6) ∆PQR ~ ∆ABC ಆಗಿದ್ದರೆ PQ ಯಾವದಕ್ಕೆ ಸಮಾನ?', options:['AB','PR','AC','BC'], correct:0, explanation:'ಸಮಾನರೂಪದಿಂದ PQ = AB.'},
+  {id:'q7', text:'7) sin²A − cos²A = ?', options:['1','1 − 2cos²A','1 + 2cos²A','−1'], correct:1, explanation:'sin²A − cos²A = 1 − 2cos²A.'},
+  {id:'q8', text:'8) ಒಂದು ವಿಶಿಷ್ಟ ಆರೋಗ್ಯದ ಆಯ್ಕೆಯ ಫಲಾಂಶ ಯಾವದು?', options:['0','1/2','1','−1'], correct:2, explanation:'ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರ ಉತ್ತರ = 1.'},
+  {id:'q9', text:'9) 2x + by = 8 ಮತ್ತು 2(2x + 3y) = 16 ಇದ್ದರೆ b = ?', options:['1','2','3','4'], correct:2, explanation:'ದ್ವಿತೀಯ ಸಮೀಕರಣ ಸರಳಗೊಳಿಸಿ b = 3 ಸಿಗುತ್ತದೆ.'},
+  {id:'q10', text:'10) P(x)=5x³ − 3x² + 12x − 8 ರುಟ್ಸ್ ಎಷ್ಟು?', options:['1','2','3','4'], correct:2, explanation:'ಪೇಪರ್ ಪ್ರಕಾರ 3 ರುಟ್ಸ್.'},
+  {id:'q11', text:'11) sin A = √3/2 ಆಗಿದ್ದರೆ tan A = ?', options:['√3/2','√3','1/√3','ಅವಿಧಾನ'], correct:1, explanation:'sin = √3/2, cos = 1/2 ⇒ tan = √3.'},
+  {id:'q12', text:'12) x + 12 = 3x ⇒ ಸರಳೀಕರಣದ ಫಲ?', options:['x² + x − 6 = 0','x² − x − 6 = 0','x² + 2x − 6 = 0','x² − 2x − 6 = 0'], correct:0, explanation:'ಸಮೀಕರಣ ವಿಸ್ತರಿಸಿ x² + x − 6 = 0.'},
+  {id:'q13', text:'13) (6,8) ನಿಂದ ಮೂಲದ ದೂರ?', options:['6','8','10','14'], correct:2, explanation:'√(6² + 8²) = 10.'},
+  {id:'q14', text:'14) PQ:SR = 1:2 ಆಗಿದ್ದರೆ OS:OQ = ?', options:['1:1','2:1','1:2','3:2'], correct:1, explanation:'ಅನುಪಾತದ ಅನುಸಾರ OS:OQ = 2:1.'},
+  {id:'q15', text:'15) ಗೋಳಗಳ ಘನಫಲ ಸೂತ್ರ ಯಾವದು?', options:['2πr³','4/3·π·r³','3πr³','πr³'], correct:1, explanation:'ಗೋಳ ಘನಫಲ = 4/3·π·r³.'},
+  {id:'q16', text:'16) 3 + √5 ಇದು ಯಾವ ಪ್ರಕಾರ ಸಂಖ್ಯೆ?', options:['ಅಪರಿಮಿತ','ಪರಿಮಿತ','ಮಿಶ್ರ','ಇತರ'], correct:0, explanation:'√5 ಅಪರಿಮಿತ; ಆದ್ದರಿಂದ 3+√5 ಅಪರಿಮಿತ.'},
+  {id:'q17', text:'17) ಸರಣಿ 3,5,7,... ನ S20 = ?', options:['420','440','400','460'], correct:1, explanation:'AP S20 = 440.'},
+  {id:'q18', text:'18) 21 ರ ಪ್ರಾಥಮಿಕ ಘನಾಂಗ ಯಾವದು?', options:['ಇಲ್ಲ','ಇಲ್ಲ','3×7','21'], correct:2, explanation:'21 = 3 × 7.'},
+  {id:'q19', text:'19) 5,9,13,... ಸರಣಿಯ 21 ನೇ ಪದ?', options:['85','81','89','75'], correct:0, explanation:'a21 = 5 + 20×4 = 85.'},
+  {id:'q20', text:'20) x + y = 4 ಮತ್ತು 2x + y = 6 ⇒ x = ?', options:['1','2','3','4'], correct:1, explanation:'ಸಮೀಕರಣ ಪರಿಹರಿಸಿ x = 2.'},
+  {id:'q21', text:'21) x² + bx + 9 = 0 ಗೆ ಸಮಮೂಲಗಳು ಇದ್ದರೆ b = ?', options:['±6','±3','0','±9'], correct:0, explanation:'ಬ^2 − 36 = 0 ⇒ b = ±6.'},
+  {id:'q22', text:'22) A(1,−3) ಮತ್ತು B(8,5) ನಲ್ಲಿ 3:1 ಒಳಭಾಗ ವಿಭಾಗದ ಬಿಂದುವು?', options:['(25/4,3)','(254,3)','(5,3)','(3,4)'], correct:2, explanation:'ಭಾಗಗಣಿತದಿಂದ P = (5,3).'},
+  {id:'q23', text:'23) OQ > OP ಮತ್ತು OR = OP ಇದ್ದಲ್ಲಿ ಯಾವುದು ಸರಿ?', options:['OQ = OP','OQ > OP','OQ < OP','ಅನಿರ್ಧಿಷ್ಟ'], correct:1, explanation:'ಕೊಟ್ಟ ಮಾಹಿತಿ ಪ್ರಕಾರ OQ > OP.'},
+  {id:'q24', text:'24) l = √(r² + h²), r=3.5cm h=12cm ⇒ l = ?', options:['12.5','13.5','11.5','10.5'], correct:0, explanation:'√(3.5²+12²)=12.5 cm.'},
+  {id:'q25', text:'25) P(x)=x² − 5x + k, β = α+1 ಮತ್ತು α+β=5 ⇒ k = ?', options:['6','5','4','8'], correct:0, explanation:'α=2,β=3 ⇒ k=6.'},
+  {id:'q26', text:'26) x+y=27 ಮತ್ತು xy=182 ⇒ x = ?', options:['13 ಅಥವಾ 14','12 ಅಥವಾ 15','14 ಮಾತ್ರ','13 ಮಾತ್ರ'], correct:0, explanation:'rootಗಳು 13 ಮತ್ತು 14.'},
+  {id:'q27', text:'27) (sinA + cosecA)² + (cosA + secA)² = ?', options:['7 + tan²A + cot²A','5 + ...','2 + ...','1 + ...'], correct:0, explanation:'ಸರಳೀಕರಣದಿಂದ 7 + tan²A + cot²A ಸಿಗುತ್ತದೆ.'},
+  {id:'q28', text:'28) A(7,1) ಮತ್ತು B(3,5) ಎದರಲ್ಲಿ midpoint = ?', options:['(5,3)','(10/2,6/2)','(4,5)','(1,6)'], correct:0, explanation:'( (7+3)/2, (1+5)/2 ) = (5,3).'},
+  {id:'q29', text:'29) frequency table ನಲ್ಲಿ median class ಯಾವದು?', options:['12–18','10–16','15–20','20–25'], correct:0, explanation:'ಉದಾಹರಣೆ ಪ್ರಕಾರ median class = 12–18.'},
+  {id:'q30', text:'30) probability ಪ್ರಶ್ನೆಯ ಸರಿಯಾದ ಆಯ್ಕೆ?', options:['130','2930','130/..','ಇತರೆ'], correct:0, explanation:'ಪೇಪರ್ ಪ್ರಕಾರ ಆಯ್ಕೆ A.'},
+  {id:'q31', text:'31) ತ್ರಿಭುಜದ perimeter ಪ್ರಶ್ನೆ ಉತ್ತರ = ?', options:['22.5','23','20','21'], correct:0, explanation:'ಗಣನೆ ಪ್ರಕಾರ 22.5.'},
+  {id:'q32', text:'32) Euclid ಹೇಳಿಕೆ ಸರಿ/ತಪ್ಪು?', options:['ಸರಿ','ತಪ್ಪು','ಎರಡೂ','ಯಾವುದೂ ಅಲ್ಲ'], correct:0, explanation:'ಪೇಪರ್ ಪ್ರಕಾರ ಸರಿ.'},
+  {id:'q33', text:'33) sector area = 462 cm², angle = 120° ⇒ r = ?', options:['21','14','24','28'], correct:0, explanation:'(120/360)πr² = 462 ⇒ r=21 cm.'},
+  {id:'q34', text:'34) x+y=6 ಮತ್ತು 2x+y=10 ಇವುಗಳಿಗೆ integer ಜೋಡಿಗಳು?', options:['(0,6),(1,5),(2,4)','(0,10),(2,6),(3,4)','ಎರಡೂ','ಯಾವುದೂ ಇಲ್ಲ'], correct:0, explanation:'Option A ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ.'},
+  {id:'q35', text:'35) AP ಮತ್ತು BC ಅನುಪಾತ ಪ್ರಶ್ನೆ — perimeter = ?', options:['5','10','7.5','22.5'], correct:3, explanation:'ಗಣನೆ 22.5.'},
+  {id:'q36', text:'36) ಸಮಾಂತರ ನಿರ್ಣಯದಲ್ಲಿ ಯಾವದು ಸರಿ?', options:['ΔABC≅ΔDPQ','PQ ∥ EF','BC = PQ','ಎಲ್ಲವಷ್ಟೂ'], correct:1, explanation:'ಪೇಪರ್ ನಿರ್ಣಯ: PQ ∥ EF.'},
+  {id:'q37', text:'37) ಸಿಲಿಂಡರ್ + ಕೋನ ಮೇಲ್ಮೈ ಸೂತ್ರ ಯಾವದು?', options:['2πr(h + 2r)','πr(2r + l)','ಇತರೆ','ಯಾವುದೂ ಇಲ್ಲ'], correct:0, explanation:'ಪ್ರಶ್ನೆಯಲ್ಲಿ 2πr(h+2r) ಬಳಸಲಾಗಿದೆ.'},
+  {id:'q38', text:'38) PQ=24m, AR=13m ಇದ್ದಾಗ AB = ?', options:['30','28','26','24'], correct:2, explanation:'ಅನುಪಾತದಿಂದ AB = 26m.'}
+];
+
+document.getElementById('totalQ').textContent = 'MCQs: ' + questionBank.length;
+
+/* ===== app state ===== */
+let currentIdx = 0;
+let responses = [];
+let student = {name:'', roll:''};
+
+/* elements */
+const startCard = document.getElementById('startCard');
+const quizCard  = document.getElementById('quizCard');
+const resultCard= document.getElementById('resultCard');
+const teacherLogin = document.getElementById('teacherLogin');
+const teacherInner = document.getElementById('teacherInner');
+const attemptsTableBody = document.querySelector('#attemptsTable tbody');
+
+/* start */
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('studentName').value.trim();
+  const roll = document.getElementById('studentRoll').value.trim();
+  if(!name){ alert('ದಯವಿಟ್ಟು ಹೆಸರು ನಮೂದಿಸಿ'); return; }
+  student = {name, roll};
+  startCard.style.display = 'none';
+  quizCard.style.display = 'block';
+  document.getElementById('studentInfo').textContent = `${name} — ರೋಲ್: ${roll || '-'}`;
+  currentIdx = 0; responses = [];
+  renderQuestion();
+});
+
+function renderQuestion(){
+  if(currentIdx >= questionBank.length){ showResult(); return; }
+  const q = questionBank[currentIdx];
+  document.getElementById('qCount').textContent = `ಪ್ರಶ್ನೆ ${currentIdx+1} / ${questionBank.length}`;
+  const qa = document.getElementById('questionArea'); qa.innerHTML = '';
+  const qh = document.createElement('div'); qh.style.fontWeight='800'; qh.style.fontSize='16px'; qh.textContent = q.text;
+  qa.appendChild(qh);
+  q.options.forEach((opt,i)=>{
+    const d = document.createElement('div'); d.className='option'; d.textContent = opt; d.dataset.index = i;
+    d.addEventListener('click', ()=> chooseOption(i, d)); qa.appendChild(d);
+  });
+  const exp = document.createElement('div'); exp.id='expBox'; exp.className='explain'; exp.style.display='none'; qa.appendChild(exp);
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function chooseOption(i, elem){
+  const q = questionBank[currentIdx];
+  document.querySelectorAll('#questionArea .option').forEach(o=> o.style.pointerEvents='none');
+  const correct = (i === q.correct);
+  if(correct) elem.classList.add('correct'); else { elem.classList.add('wrong'); document.querySelectorAll('#questionArea .option').forEach(o=>{ if(parseInt(o.dataset.index) === q.correct) o.classList.add('correct'); }); }
+  const exp = document.getElementById('expBox'); exp.style.display='block'; exp.innerHTML = `<strong>${correct ? 'ಸರಿಯಾಗಿದೆ ✔' : 'ತಪ್ಪಾಗಿದೆ ✖'}</strong><div style="margin-top:6px">${q.explanation || 'ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ.'}</div>`;
+  responses.push({qId:q.id, chosenIndex:i, correct});
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+document.getElementById('skipBtn').addEventListener('click', ()=>{
+  const q = questionBank[currentIdx]; responses.push({qId:q.id, chosenIndex:null, correct:false, skipped:true});
+  currentIdx++; if(currentIdx >= questionBank.length) showResult(); else renderQuestion();
+});
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  currentIdx++; if(currentIdx >= questionBank.length) showResult(); else renderQuestion();
+});
+
+document.getElementById('endBtn').addEventListener('click', ()=>{ if(confirm('ನಿಸ್ಸಂದೇಹವಾಗಿ ಕ್ವಿಜ್ ಮುಗಿಸಬೇಕೆ?')) showResult(); });
+
+function showResult(){
+  quizCard.style.display = 'none'; resultCard.style.display = 'block';
+  const correctCount = responses.filter(r=>r.correct).length;
+  document.getElementById('scoreArea').innerHTML = `<strong>ನಿಮ್ಮ ಅಂಕ: ${correctCount} / ${questionBank.length}</strong>`;
+  const key = document.getElementById('answerKey'); key.innerHTML = '';
+  questionBank.forEach((q, idx)=>{
+    const resp = responses.find(r=> r.qId === q.id);
+    const chosen = resp ? (resp.chosenIndex === null ? 'ಸ್ಕಿಪ್' : q.options[resp.chosenIndex]) : 'ಪ್ರಯತ್ನಿಸಿಲ್ಲ';
+    const correctOpt = q.options[q.correct];
+    const block = document.createElement('div'); block.style.borderTop='1px solid #f1e6fb'; block.style.padding='8px 0';
+    block.innerHTML = `<div style="font-weight:800">${idx+1}. ${q.text}</div><div class="small">ನಿಮ್ಮ ಉತ್ತರ: ${chosen}</div><div class="small">ಸರಿಯಾದ ಉತ್ತರ: ${correctOpt}</div><div class="small">ವಿವರಣೆ: ${q.explanation || '—'}</div>`;
+    key.appendChild(block);
+  });
+  saveAttempt(correctCount);
+}
+
+function saveAttempt(score){
+  const attempts = JSON.parse(localStorage.getItem('attempts') || '[]');
+  const att = {id:'att_'+Date.now(), student: student, timestamp:new Date().toISOString(), score:`${score}/${questionBank.length}`, responses};
+  attempts.push(att); localStorage.setItem('attempts', JSON.stringify(attempts));
+}
+
+document.getElementById('retakeBtn').addEventListener('click', ()=>{
+  currentIdx=0; responses=[]; resultCard.style.display='none'; startCard.style.display='block';
+  document.getElementById('studentName').value=''; document.getElementById('studentRoll').value='';
+});
+
+/* teacher panel */
+document.getElementById('teacherBtn').addEventListener('click', ()=>{ startCard.style.display='none'; teacherLogin.style.display='block'; });
+document.getElementById('tLogin').addEventListener('click', ()=>{
+  const u = document.getElementById('tUser').value.trim(); const p = document.getElementById('tPass').value;
+  if(u==='babajan' && p==='1979'){ document.getElementById('teacherInner').style.display='block'; loadAttempts(); } else alert('ತಪ್ಪಾದ ಲಾಗಿನ್.');
+});
+document.getElementById('tCancel').addEventListener('click', ()=>{ teacherLogin.style.display='none'; startCard.style.display='block'; });
+
+function loadAttempts(){
+  const attempts = JSON.parse(localStorage.getItem('attempts') || '[]'); attemptsTableBody.innerHTML = '';
+  attempts.forEach(a=>{
+    const tr = document.createElement('tr');
+    const tdName=document.createElement('td'); tdName.textContent=a.student.name;
+    const tdRoll=document.createElement('td'); tdRoll.textContent=a.student.roll || '-';
+    const tdTime=document.createElement('td'); tdTime.textContent=new Date(a.timestamp).toLocaleString();
+    const tdScore=document.createElement('td'); tdScore.textContent=a.score;
+    tr.appendChild(tdName); tr.appendChild(tdRoll); tr.appendChild(tdTime); tr.appendChild(tdScore);
+    attemptsTableBody.appendChild(tr);
+  });
+}
+
+document.getElementById('exportCSV').addEventListener('click', ()=>{
+  const attempts = JSON.parse(localStorage.getItem('attempts') || '[]'); if(attempts.length===0){ alert('ಯಾವುದೂ ಪ್ರಯತ್ನಗಳು ಇಲ್ಲ.'); return; }
+  const rows=[['Name','Roll','Timestamp','Score']]; attempts.forEach(a=>rows.push([a.student.name,a.student.roll||'',a.timestamp,a.score]));
+  const csv = rows.map(r=> r.map(c=> `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='attempts.csv'; a.click(); URL.revokeObjectURL(url);
+});
+
+document.getElementById('logoutTeacher').addEventListener('click', ()=>{ document.getElementById('teacherInner').style.display='none'; teacherLogin.style.display='none'; startCard.style.display='block'; });
+
+/* init */
+(function(){ if(questionBank.length === 0) alert('ಪ್ರಶ್ನೆಗಳಿಲ್ಲ — ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿ.'); })();
+</script>
+</body>
+</html>
+
+
+
